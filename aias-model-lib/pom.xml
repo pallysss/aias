@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.aias</groupId>
+        <artifactId>aias-parent</artifactId>
+        <version>1.0.0</version>
+    </parent>
+
+    <artifactId>aias-model-lib</artifactId>
+    <packaging>jar</packaging>
+    <name>aias-model-lib</name>
+    <description>Shared DTOs, validation annotations and error models</description>
+
+    <properties>
+        <!-- Plain library JAR: never repackage as an executable Spring Boot JAR -->
+        <spring-boot.repackage.skip>true</spring-boot.repackage.skip>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>jakarta.validation</groupId>
+            <artifactId>jakarta.validation-api</artifactId>
+        </dependency>
+    </dependencies>
+</project>

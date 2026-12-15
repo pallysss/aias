@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: aias-user-service
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/aias_user_db
+    username: ${DB_USER:aias}
+    password: ${DB_PASSWORD:aias123}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data.sql
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # jwk-set-uri is fetched lazily, so this service can start before the auth service.
+          # issuer-uri is only used to validate the "iss" claim (no discovery call is made).
+          issuer-uri: ${AIAS_JWT_ISSUER:http://localhost:8081}
+          jwk-set-uri: ${AIAS_JWK_SET_URI:http://localhost:8081/.well-known/jwks.json}
+
+logging:
+  level:
+    root: INFO
+    com.aias: INFO

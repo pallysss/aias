@@ -1,0 +1,34 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: aias-api-gateway
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: ${AIAS_JWT_ISSUER:http://localhost:8081}
+          jwk-set-uri: ${AIAS_JWK_SET_URI:http://localhost:8081/.well-known/jwks.json}
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            - id: aias-auth-service
+              uri: ${AIAS_AUTH_SERVICE_URL:http://localhost:8081}
+              predicates:
+                - Path=/oauth2/**,/.well-known/**,/api/auth/**
+            - id: aias-user-service
+              uri: ${AIAS_USER_SERVICE_URL:http://localhost:8082}
+              predicates:
+                - Path=/api/users/**
+
+aias:
+  cors:
+    allowed-origins: ${AIAS_CORS_ALLOWED_ORIGINS:http://localhost:5173,http://127.0.0.1:5173}
+
+logging:
+  level:
+    root: INFO
+    com.aias: INFO

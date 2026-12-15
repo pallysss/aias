@@ -1,0 +1,28 @@
+server:
+  port: 8081
+
+spring:
+  application:
+    name: aias-auth-service
+  r2dbc:
+    url: r2dbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/aias_auth_db
+    username: ${DB_USER:aias}
+    password: ${DB_PASSWORD:aias123}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+
+aias:
+  jwt:
+    issuer: ${AIAS_JWT_ISSUER:http://localhost:8081}
+    expiration-seconds: ${AIAS_JWT_EXPIRATION_SECONDS:3600}
+  seed:
+    admin:
+      username: ${AIAS_ADMIN_USERNAME:admin}
+      password: ${AIAS_ADMIN_PASSWORD:Admin@123}
+
+logging:
+  level:
+    root: INFO
+    com.aias: INFO
